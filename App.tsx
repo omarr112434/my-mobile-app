@@ -10,10 +10,18 @@ export default function App() {
       <Text style={styles.text}>Hello World! My app is working!</Text>
       <Text style={styles.text}>You clicked the button {count} times.</Text>
       
-      <Button 
-        title="Click Me!" 
-        onPress={() => setCount(count + 1)} 
-      />
+      <View style={styles.buttonRow}>
+        <Button 
+          title="Click Me!" 
+          onPress={() => setCount(count + 1)} 
+        />
+        <View style={{width: 10}} />
+        <Button 
+          title="Reset" 
+          color="red"
+          onPress={() => setCount(0)} 
+        />
+      </View>
       
       <StatusBar style="auto" />
     </View>
@@ -30,5 +38,9 @@ const styles = StyleSheet.create({
   text: {
     fontSize: 18,
     marginBottom: 15,
+  },
+  buttonRow: {
+    flexDirection: 'row',
+    marginTop: 10,
   }
 });
